@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join LUMINA | Modern Minimalist Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <aside class="auth-hero">
+            <img src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&q=80&w=1200"
+                class="auth-hero-img" alt="Hero">
+            <div class="auth-hero-content">
+                <h1 style="font-size: 3.5rem; font-weight: 800; line-height: 1; margin-bottom: 2rem;">Luminous Living.
+                </h1>
+                <p style="font-size: 1.1rem; opacity: 0.8; max-width: 400px; line-height: 1.6;">Experience a brighter
+                    way to shop. Join our community for curated collections and early access to minimalist essentials.
+                </p>
+            </div>
+        </aside>
+
+        <main class="auth-form-container">
+            <div id="login-form-view">
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Welcome Back</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Login to manage your orders and profile.</p>
+
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-tab="login">Sign In</div>
+                    <div class="auth-tab" data-tab="register">Create Account</div>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <label class="form-label" style="margin-bottom: 0;">Password</label>
+                            <a href="#"
+                                style="font-size: 0.75rem; color: var(--primary); text-decoration: none; font-weight: 600;">Forgot
+                                password?</a>
+                        </div>
+                        <input type="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+                        <input type="checkbox" id="remember">
+                        <label for="remember" style="font-size: 0.85rem; color: var(--text-muted);">Remember me for 30
+                            days</label>
+                    </div>
+                    <button type="submit" class="btn-checkout" style="padding: 1rem;">Sign In</button>
+                </form>
+
+                <div style="text-align: center; margin: 2rem 0; position: relative;">
+                    <span
+                        style="background: white; padding: 0 1rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">Or
+                        continue with</span>
+                    <hr
+                        style="position: absolute; top: 50%; left: 0; width: 100%; z-index: -1; border: 0; border-top: 1px solid var(--border);">
+                </div>
+
+                <div class="social-auth">
+                    <button class="btn-social">
+                        <img src="https://api.iconify.design/logos:google-icon.svg" width="18"> Google
+                    </button>
+                    <button class="btn-social">
+                        <img src="https://api.iconify.design/logos:apple.svg" width="18"> Apple
+                    </button>
+                </div>
+            </div>
+
+            <div id="register-form-view" style="display: none;">
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Create Account</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Join the ShopModern community today.</p>
+
+                <div class="auth-tabs">
+                    <div class="auth-tab" data-tab="login">Sign In</div>
+                    <div class="auth-tab active" data-tab="register">Create Account</div>
+                </div>
+
+                <form id="register-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" id="reg-nombre" class="form-input" placeholder="Nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Apellido</label>
+                            <input type="text" id="reg-apellido" class="form-input" placeholder="Apellido" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-checkout" style="padding: 1rem;">Sign Up</button>
+                </form>
+
+                <div class="auth-footer">
+                    By signing up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+</body>
+
+</html>

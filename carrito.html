@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | LUMINA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"></div>
+                LUMINA
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <input type="text" class="search-bar" placeholder="Search products...">
+            <a href="carrito.html" style="position: relative; color: var(--text);">
+                <span id="cart-count-badge"
+                    style="position: absolute; -top: 8px; -right: 8px; background: var(--primary); color: white; font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">0</span>
+                <img src="https://api.iconify.design/heroicons:shopping-cart.svg" alt="Cart" width="24">
+            </a>
+            <img src="https://api.iconify.design/heroicons:user-circle.svg" alt="Profile" width="24"
+                style="cursor: pointer;">
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding-top: 3rem;">
+        <div class="container">
+            <nav style="background: none; border: none; padding: 0; margin-bottom: 2rem; position: static;">
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Home > <span
+                        style="color: var(--text);">Shopping Cart</span></p>
+            </nav>
+
+            <h1 style="font-size: 2rem; margin-bottom: 2rem;">Your Cart <span id="cart-items-count-header"
+                    style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">(0 items)</span></h1>
+
+            <div class="cart-layout">
+                <div id="cart-items-list" class="cart-items-list">
+                    <!-- Cart items loaded here -->
+                </div>
+
+                <div class="summary-card">
+                    <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span style="color: #10b981;">Free</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Estimated Tax</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+
+                    <div class="promo-section">
+                        <input type="text" class="promo-input" placeholder="Enter code">
+                        <button class="btn-apply">Apply</button>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span id="total-amount">$0.00</span>
+                    </div>
+
+                    <button class="btn-checkout">
+                        Proceed to Checkout
+                        <img src="https://api.iconify.design/heroicons:arrow-right.svg" alt="Arrow" color="white"
+                            width="20">
+                    </button>
+
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">We Accept</p>
+                        <div style="display: flex; justify-content: center; gap: 1rem; opacity: 0.5;">
+                            <img src="https://api.iconify.design/logos:visa.svg" width="30">
+                            <img src="https://api.iconify.design/logos:mastercard.svg" width="30">
+                            <img src="https://api.iconify.design/logos:paypal.svg" width="30">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="empty-cart-view" style="display: none; text-align: center; padding: 5rem 0;">
+                <p style="font-size: 1.25rem; margin-bottom: 2rem;">Your cart is currently empty.</p>
+                <a href="index.html" class="btn-checkout"
+                    style="display: inline-flex; width: auto; text-decoration: none;">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/carrito.js"></script>
+</body>
+
+</html>

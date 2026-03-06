@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | LUMINA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"></div>
+                LUMINA
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <input type="text" class="search-bar" placeholder="Search products...">
+            <a href="carrito.html" style="position: relative; color: var(--text);">
+                <span id="cart-count-badge"
+                    style="position: absolute; -top: 8px; -right: 8px; background: var(--primary); color: white; font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">0</span>
+                <img src="https://api.iconify.design/heroicons:shopping-cart.svg" alt="Cart" width="24">
+            </a>
+            <img src="https://api.iconify.design/heroicons:user-circle.svg" alt="Profile" width="24"
+                style="cursor: pointer;">
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" style="max-width: 800px; margin: 0 auto;">
+            <header style="margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem;">User Dashboard</h1>
+                <p style="color: var(--text-muted);">Welcome back, <span id="user-display-name">Explorer</span></p>
+            </header>
+
+            <div class="profile-card">
+                <div
+                    style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: var(--primary);">
+                        <span id="user-initial">E</span>
+                    </div>
+                    <div>
+                        <h2 id="profile-name" style="font-size: 1.5rem;">User Name</h2>
+                        <p id="profile-email" style="color: var(--text-muted);">user@example.com</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Recent Orders</h3>
+                        <div
+                            style="padding: 1.5rem; text-align: center; border: 1px dashed var(--border); border-radius: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                            No recent orders found.
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Account Settings</h3>
+                        <ul style="list-style: none;">
+                            <li
+                                style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; cursor: pointer;">
+                                Edit Profile</li>
+                            <li
+                                style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; cursor: pointer;">
+                                Shipping Addresses</li>
+                            <li style="padding: 0.75rem 0; font-size: 0.9rem; color: var(--accent); cursor: pointer;"
+                                id="logout-btn">Sign Out</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user) {
+            window.location.href = 'login.html';
+        } else {
+            const fullName = `${user.nombre || ''} ${user.apellido || ''}`.trim() || 'Explorer';
+            document.getElementById('profile-name').innerText = fullName;
+            document.getElementById('profile-email').innerText = user.email;
+            document.getElementById('user-display-name').innerText = user.nombre || 'Explorer';
+            document.getElementById('user-initial').innerText = (user.nombre || 'E').charAt(0).toUpperCase();
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
+
+        // Sync cart count
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+        document.getElementById('cart-count-badge').textContent = totalItems;
+    </script>
+</body>
+
+</html>
